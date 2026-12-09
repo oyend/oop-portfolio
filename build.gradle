@@ -24,4 +24,15 @@ application {
     mainClass = 'com.oyend.portfolio.PortfolioGenerator'
 }
 
-test { useJUnitPlatform() }
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+tasks.named('run') {
+    jvmArgs '-Dstdout.encoding=UTF-8', '-Dstderr.encoding=UTF-8'
+}
+
+test {
+    useJUnitPlatform()
+    jvmArgs '-Dstdout.encoding=UTF-8', '-Dstderr.encoding=UTF-8'
+}
